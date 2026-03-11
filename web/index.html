@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Dobrodošli</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;600;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0; padding: 0; box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: linear-gradient(to bottom right, #1f1f47, #3a3a6a);
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+      background-image: url('https://www.transparenttextures.com/patterns/stardust.png');
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 16px;
+      padding: 60px 40px;
+      max-width: 420px;
+      width: 100%;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+      text-align: center;
+      position: relative;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      color: #90caf9;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      margin-bottom: 10px;
+    }
+
+    .slogan {
+    font-size: 1rem;
+    margin-bottom: 30px;
+    color: black;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+  }
+
+
+    a.button {
+      display: block;
+      width: 100%;
+      padding: 14px;
+      margin: 12px 0;
+      text-decoration: none;
+      background: #90caf9;
+      color: #1f1f47;
+      font-weight: bold;
+      border-radius: 10px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    a.button:hover {
+      background: #64b5f6;
+      transform: translateY(-2px);
+    }
+
+    #popup {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: #4caf50;
+      color: #fff;
+      padding: 14px 20px;
+      border-radius: 8px;
+      display: none;
+      font-size: 15px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+      z-index: 100;
+    }
+
+    #popup::before {
+      content: "✔";
+      margin-right: 10px;
+      font-weight: bold;
+    }
+
+    .hero {
+      width: 100%;
+      max-width: 300px;
+      margin: 0 auto 20px;
+    }
+
+    .hero img {
+      width: 100%;
+      filter: drop-shadow(0 0 10px rgba(0,0,0,0.5));
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 40px 20px;
+      }
+
+      h1 {
+        font-size: 1.7rem;
+      }
+
+      .slogan {
+        font-size: 1rem;
+        margin-bottom: 30px;
+        color: #e0f7fa; /* svetlija boja */
+        text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5); /* bolja čitljivost */
+      }
+
+
+      a.button {
+        font-size: 0.95rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="popup">Uspešno ste se registrovali!</div>
+
+  <div class="container">
+    <div class="logo">Ketering Služba</div>
+    <div class="hero">
+      <img src="https://cdn-icons-png.flaticon.com/512/1077/1077012.png" alt="Hero Ilustracija" />
+    </div>
+    <h1>Dobrodošli!</h1>
+    <div class="slogan">Poručujte kod nas.</div>
+    <a href="registracija.jsp" class="button">Registrujte se</a>
+    <a href="login.jsp" class="button">Ulogujte se</a>
+  </div>
+
+  <script>
+    function getParam(name) {
+      return new URLSearchParams(window.location.search).get(name);
+    }
+
+    const popup = document.getElementById("popup");
+
+    if (getParam("registracija") === "uspesna") {
+      popup.style.display = "block";
+      setTimeout(() => {
+        popup.style.display = "none";
+        const url = new URL(window.location);
+        url.searchParams.delete("registracija");
+        history.replaceState({}, document.title, url.pathname);
+      }, 4000);
+    }
+  </script>
+
+</body>
+</html>
